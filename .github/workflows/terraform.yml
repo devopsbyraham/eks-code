@@ -14,7 +14,7 @@ on:
         options:
           - us-east-1
           - us-east-2
-          - ap-south-1
+          - ap-southeast-1
 
       force_unlock:
         description: "Force unlock the Terraform state before planning"

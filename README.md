@@ -19,12 +19,13 @@ This Terraform project converts your manual `eksctl` + bash script into fully au
 2. **`t3.micro` → `t3.medium`** for worker nodes. `t3.micro` (1 vCPU, 1 GB RAM) is below the practical minimum for EKS worker nodes — kubelet, kube-proxy, and the CNI plugin alone consume a large share of that memory, leaving little for actual pods.
 3. **Nodes placed in private subnets** — production best practice. Only the bastion host gets a public IP.
 4. **All IAM policies your eksctl flags implied** (`--asg-access`, `--external-dns-access`, `--full-ecr-access`, `--appmesh-access`, `--alb-ingress-access`) are attached as explicit IAM policies on the node IAM role.
+5. **Bastion admin access uses an EKS access policy** — this avoids requiring a Kubernetes provider connection while the cluster is being created.
 
 ## File structure
 
 ```
 eks-terraform/
-├── providers.tf          # AWS + Kubernetes provider config
+├── providers.tf          # AWS provider config
 ├── variables.tf          # All configurable inputs
 ├── vpc.tf                # VPC, public/private subnets
 ├── bastion.tf            # Bastion EC2 host + security group
@@ -37,7 +38,7 @@ eks-terraform/
 
 ## Prerequisites
 
-1. Terraform >= 1.5.0 installed locally
+1. Terraform >= 1.7.0 installed locally
 2. AWS credentials configured (`aws configure` or environment variables) with permissions to create VPC, EC2, EKS, and IAM resources
 3. An existing EC2 key pair named `eksss` in `ap-south-1` (or update `key_pair_name` in `terraform.tfvars`)
 

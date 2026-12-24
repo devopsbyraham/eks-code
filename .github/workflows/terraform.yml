@@ -58,7 +58,7 @@ jobs:
 
       - name: Validate AWS Region
         run: |
-          if [[ "$AWS_REGION" != "us-east-1" && "$AWS_REGION" != "us-east-2" && "$AWS_REGION" != "ap-south-1" ]]; then
+          if [[ "$AWS_REGION" != "us-east-1" && "$AWS_REGION" != "us-east-2" && "$AWS_REGION" != "ap-southeast-1" ]]; then
             echo "::error::Invalid AWS region: $AWS_REGION"
             exit 1
           fi
